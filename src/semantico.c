@@ -650,7 +650,8 @@ static void analizar_preparacion(Nodo *nodo) {
                    "No se puede declarar la preparación '%s' dentro de %s: "
                    "las preparaciones van en la receta principal.",
                    nodo->nombre,
-                   preparacion_actual != NULL ? "otra preparación" : "un si");
+                   preparacion_actual != NULL ? "otra preparación"
+                                              : "un si o un ciclo");
     return;
   }
   Simbolo *anterior = tabla_simbolo(mesa, tabla_buscar_global(mesa, nodo->nombre));
@@ -746,6 +747,79 @@ static void analizar_preparacion(Nodo *nodo) {
   simbolo->num_locales = mesa->cantidad - (posicion + 1);
 }
 
+/* Regla 7: pide nombre.   pide bandeja[posicion]. */
+static void analizar_pide(Nodo *nodo) {
+  if (nodo->num_hijos > 0) {
+    revisar_posicion(nodo->hijos[0]);
+    int posicion = buscar_bandeja(nodo->nombre, nodo->linea);
+    if (posicion < 0) return;
+    nodo->simbolo = posicion;
+    tabla_simbolo(mesa, posicion)->modificaciones++;
+    return;
+  }
+  int posicion = tabla_buscar(mesa, nodo->nombre);
+  Simbolo *simbolo = tabla_simbolo(mesa, posicion);
+  if (simbolo == NULL) {
+    reportar_error(FASE_SEMANTICA, nodo->linea,
+                   "Ese molde no está en la mesa: '%s' no fue declarado.",
+                   nodo->nombre);
+  } else if (simbolo->categoria == CAT_PREPARACION) {
+    reportar_error(FASE_SEMANTICA, nodo->linea,
+                   "'%s' es una preparación: 'pide' guarda en un molde.",
+                   nodo->nombre);
+  } else if (simbolo->categoria == CAT_SECRETO) {
+    reportar_error(FASE_SEMANTICA, nodo->linea,
+                   "No se puede cambiar la receta secreta: '%s' es secreto.",
+                   nodo->nombre);
+  } else if (simbolo->es_bandeja) {
+    reportar_error(FASE_SEMANTICA, nodo->linea,
+                   "'%s' es una bandeja: usa  pide %s[posición].",
+                   nodo->nombre, nodo->nombre);
+  } else {
+    nodo->simbolo = posicion;
+    nodo->tipo_dato = simbolo->tipo;
+    simbolo->modificaciones++;
+  }
+}
+
+/* Regla 7: repite i desde a hasta b: pasos fin. */
+static void analizar_repite(Nodo *nodo) {
+  for (int i = 0; i < 2; i++) {
+    TipoDato tipo = analizar_expresion(nodo->hijos[i]);
+    if (tipo != TIPO_DESCONOCIDO && tipo != TIPO_PORCIONES) {
+      reportar_error(FASE_SEMANTICA, nodo->linea,
+                     "El '%s' de 'repite' tiene que ser porciones, no %s.",
+                     i == 0 ? "desde" : "hasta", tipo_nombre(tipo));
+    }
+  }
+  /* El contador (i) es un molde porciones que solo existe dentro del ciclo. */
+  char nombre[32];
+  snprintf(nombre, sizeof(nombre), "repite L%d", nodo->linea);
+  tabla_entrar_ambito(mesa, nombre);
+  nodo->simbolo = tabla_insertar(mesa, nodo->nombre, TIPO_PORCIONES, CAT_MOLDE,
+                                 nodo->linea, 1);
+  Nodo *pasos = nodo->hijos[2];
+  analizar_lista(pasos->hijos, pasos->num_hijos);
+  cerrar_ambito("este repite");
+}
+
+/* Regla 7: mientras <condicion>: pasos fin. */
+static void analizar_mientras(Nodo *nodo) {
+  TipoDato tipo = analizar_expresion(nodo->hijos[0]);
+  if (tipo != TIPO_DESCONOCIDO && tipo != TIPO_PUNTO) {
+    reportar_error(FASE_SEMANTICA, nodo->linea,
+                   "La condición del 'mientras' tiene que ser punto (dorado o "
+                   "crudo) y aquí es %s.",
+                   tipo_nombre(tipo));
+  }
+  char nombre[32];
+  snprintf(nombre, sizeof(nombre), "mientras L%d", nodo->linea);
+  tabla_entrar_ambito(mesa, nombre);
+  Nodo *pasos = nodo->hijos[1];
+  analizar_lista(pasos->hijos, pasos->num_hijos);
+  cerrar_ambito("este mientras");
+}
+
 /* Regla 5: si <condicion>: ... [sino ...] fin. */
 static void analizar_si(Nodo *nodo) {
   Nodo *condicion = nodo->hijos[0];
@@ -787,22 +861,23 @@ static void analizar_instruccion(Nodo *instruccion) {
   case NODO_ASIGNACION:
     analizar_asignacion(instruccion);
     break;
-  case NODO_SIRVE: {
-    /* sirve bandeja.  muestra la bandeja completa */
-    Nodo *valor = instruccion->hijos[0];
-    int posicion = valor->clase == NODO_IDENTIFICADOR
-                       ? tabla_buscar(mesa, valor->nombre)
-                       : -1;
-    Simbolo *simbolo = tabla_simbolo(mesa, posicion);
-    if (simbolo != NULL && simbolo->es_bandeja) {
-      simbolo->usos++;
-      valor->simbolo = posicion;
-      valor->tipo_dato = simbolo->tipo;
-    } else {
-      analizar_expresion(valor);
+  case NODO_SIRVE:
+    /* sirve a y b y c.  Una bandeja sola tambien se puede servir completa. */
+    for (int i = 0; i < instruccion->num_hijos; i++) {
+      Nodo *valor = instruccion->hijos[i];
+      int posicion = valor->clase == NODO_IDENTIFICADOR
+                         ? tabla_buscar(mesa, valor->nombre)
+                         : -1;
+      Simbolo *simbolo = tabla_simbolo(mesa, posicion);
+      if (simbolo != NULL && simbolo->es_bandeja) {
+        simbolo->usos++;
+        valor->simbolo = posicion;
+        valor->tipo_dato = simbolo->tipo;
+      } else {
+        analizar_expresion(valor);
+      }
     }
     break;
-  }
   case NODO_AGREGA: {
     /* agrega <valor> a bandeja. */
     TipoDato tipo = analizar_expresion(instruccion->hijos[0]);
@@ -827,6 +902,15 @@ static void analizar_instruccion(Nodo *instruccion) {
     break;
   case NODO_SI:
     analizar_si(instruccion);
+    break;
+  case NODO_PIDE:
+    analizar_pide(instruccion);
+    break;
+  case NODO_REPITE:
+    analizar_repite(instruccion);
+    break;
+  case NODO_MIENTRAS:
+    analizar_mientras(instruccion);
     break;
   default:
     break;

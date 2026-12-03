@@ -33,7 +33,7 @@ receta.mrg ──► Léxico ──► Sintáctico ──► Semántico ──�
 4. Tienen un máximo de 30 caracteres.
 5. No pueden ser palabras reservadas.
 
-**Palabras reservadas:** `molde`, `secreto`, `con`, `vierte`, `en`, `espolvorea`, `raspa`, `a`, `sirve`, `porciones`, `tazas`, `betun`, `chispa`, `punto`, `dorado`, `crudo`, `degustar`, `rebanar`, `preparacion`, `rinde`, `nada`, `entrega`, `fin`, `y`, `si`, `sino`, `o`, `no`, y las frases `mayor que`, `menor que`, `mayor o igual que`, `menor o igual que`, `igual a`, `distinto de`, `y ademas`. Para las bandejas: `bandeja de`, `agrega`, `cuantos`, `saca`.
+**Palabras reservadas:** `molde`, `secreto`, `con`, `vierte`, `en`, `espolvorea`, `raspa`, `a`, `sirve`, `porciones`, `tazas`, `betun`, `chispa`, `punto`, `dorado`, `crudo`, `degustar`, `rebanar`, `preparacion`, `rinde`, `nada`, `entrega`, `fin`, `y`, `si`, `sino`, `o`, `no`, y las frases `mayor que`, `menor que`, `mayor o igual que`, `menor o igual que`, `igual a`, `distinto de`, `y ademas`. Para las bandejas: `bandeja de`, `agrega`, `cuantos`, `saca`. Para la entrada y los ciclos: `pide`, `repite`, `desde`, `hasta`, `mientras`.
 
 ### Regla 1: Declaración de variables
 
@@ -215,13 +215,35 @@ Reglas:
 3. Una bandeja se usa con su posición (`huevos[1]`), con `cuantos`, `agrega` y `saca`, o completa con `sirve huevos.`
 4. Al ejecutar: pedir una posición que no existe, o usar `saca` en una bandeja vacía, detiene la receta con un error.
 
+### Regla 7: Leer del teclado y ciclos
+
+```
+pide nota.                      ~ lee del teclado (como scanf)
+pide notas[i].                  ~ también en una posición de una bandeja
+
+repite i desde 0 hasta 4:       ~ for (int i = 0; i <= 4; i++)
+    sirve notas[i].
+fin.
+
+mientras opcion distinto de 4:  ~ while (opcion != 4)
+    pide opcion.
+fin.
+```
+
+Reglas:
+
+1. `pide` lee una línea y la guarda según el tipo del molde. Si lo escrito no sirve (por ejemplo, letras en un molde de porciones), lo vuelve a pedir.
+2. En `repite`, el contador (`i`) es un molde `porciones` que solo existe dentro del ciclo, y `hasta` **incluye** el último número. `desde` y `hasta` tienen que ser `porciones`.
+3. La condición de `mientras` tiene que ser `punto`, igual que en el `si`.
+4. Cada ciclo tiene su propio ámbito (`repite L12`, `mientras L20` en la tabla de símbolos).
+
 ### Instrucción de salida
 
 ```
-sirve <expresión>.
+sirve <valor> y <valor> y ...
 ```
 
-Muestra un valor en pantalla. Por ejemplo, `sirve harina.` muestra `4,5`.
+Muestra valores en pantalla, seguidos en una línea. Por ejemplo, `sirve "Total: $" y total.` muestra `Total: $11,25`.
 
 ## Ejemplo
 
@@ -271,6 +293,27 @@ make
 | `make demo` | Corre la receta de los cupcakes con todas las fases |
 | `make pruebas` | Corre todos los ejemplos y compara con la salida esperada |
 
+## Programas de prueba
+
+La carpeta `programas/` tiene los 7 programas del documento *Pruebas para el compilador*. Los que piden datos se pueden correr escribiendo con el teclado, o con los datos de ejemplo de `programas/entradas/`:
+
+```bash
+./merengue -q programas/01_calificaciones.mrg                                      # escribiendo los datos
+./merengue -q programas/01_calificaciones.mrg < programas/entradas/01_calificaciones.txt   # con datos de ejemplo
+```
+
+| Programa | Qué hace | Usa |
+| --- | --- | --- |
+| `01_calificaciones.mrg` | Pide 5 notas, calcula el promedio y cuenta aprobados (≥ 60) y reprobados | `pide`, `repite`, bandeja, `si` |
+| `02_mayor_menor.mrg` | Encuentra el mayor y el menor de 10 números y su posición, sin max/min | `repite`, bandeja, `si` |
+| `03_pares_impares.mrg` | Pide 8 números, cuenta pares e impares y suma los pares | preparación, `repite`, bandeja |
+| `04_invertir.mrg` | Pide 6 palabras y crea una bandeja con el orden invertido | `repite`, dos bandejas |
+| `05_invitados.mrg` | Busca un nombre en la lista de 7 invitados (búsqueda lineal) | `pide`, `repite`, `si` |
+| `06_punto_de_venta.mrg` | Catálogo con bandejas paralelas, elegir productos y cobrar el total | `mientras`, bandejas paralelas |
+| `07_cajero.mrg` | ATM: PIN con 3 intentos y menú para consultar, depositar y retirar | `mientras`, `si`, validaciones |
+
+`make pruebas` corre todos los ejemplos y programas con sus datos y compara la salida.
+
 ## Las fases del compilador
 
 | Fase | Archivo | Qué hace | Qué produce |
@@ -298,7 +341,7 @@ Archivos de apoyo:
 receta        → instrucciones
 instrucciones → instrucciones instruccion | ε
 instruccion   → declaracion '.' | asignacion '.' | salida '.'
-              | preparacion | llamada '.' | entrega '.' | condicional
+              | preparacion | llamada '.' | entrega '.' | condicional | ciclo
 declaracion   → molde TIPO NOMBRE
               | molde TIPO NOMBRE con expresion
               | molde secreto TIPO NOMBRE
@@ -306,7 +349,10 @@ declaracion   → molde TIPO NOMBRE
 asignacion    → vierte expresion en NOMBRE
               | espolvorea expresion a NOMBRE
               | raspa expresion a NOMBRE
-salida        → sirve expresion
+salida        → sirve expresion (y expresion)*
+instruccion   → pide NOMBRE '.' | pide NOMBRE '[' expresion ']' '.'
+ciclo         → repite NOMBRE desde expresion hasta expresion ':' pasos fin '.'
+              | mientras expresion ':' pasos fin '.'
 preparacion   → preparacion NOMBRE '(' ingredientes ')' rinde (TIPO | nada) ':' pasos fin '.'
 ingredientes  → TIPO NOMBRE (y TIPO NOMBRE)* | ε
 pasos         → pasos instruccion | ε

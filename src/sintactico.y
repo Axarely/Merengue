@@ -113,6 +113,11 @@ static void cerrar_bloque(void) {
 %token T_AGREGA "agrega"
 %token T_CUANTOS "cuantos"
 %token T_SACA "saca"
+%token T_PIDE "pide"
+%token T_REPITE "repite"
+%token T_DESDE "desde"
+%token T_HASTA "hasta"
+%token T_MIENTRAS "mientras"
 
 %token <texto>    T_TIPO          "tipo de dato"
 %token <texto>    T_ID            "nombre de molde"
@@ -125,7 +130,7 @@ static void cerrar_bloque(void) {
 %type <nodo> instrucciones instruccion declaracion asignacion salida expresion
 %type <nodo> preparacion ingredientes lista_ingredientes ingrediente pasos
 %type <nodo> llamada argumentos lista_argumentos entrega
-%type <nodo> condicional resto_si elementos
+%type <nodo> condicional resto_si elementos ciclo
 %type <entero> tipo_que_rinde
 
 /* Precedencia: de menor a mayor. */
@@ -162,6 +167,10 @@ instruccion
     | llamada '.'                   { $$ = $1; /* p. ej.  decorar("Ana"). */ }
     | entrega '.'                   { $$ = $1; }
     | condicional                   { $$ = $1; }
+    | ciclo                         { $$ = $1; }
+    | T_PIDE T_ID '.'               { $$ = nodo_pide(@1.first_line, $2, NULL); free($2); }
+    | T_PIDE T_ID '[' expresion ']' '.'
+        { $$ = nodo_pide(@1.first_line, $2, $4); free($2); }
     | T_AGREGA expresion T_A T_ID '.'
         { $$ = nodo_agrega(@1.first_line, $2, $4); free($4); }
     | error '.'                     { $$ = NULL; yyerrok; /* sigue con la siguiente instruccion */ }
@@ -203,7 +212,7 @@ asignacion
     ;
 
 salida
-    : T_SIRVE expresion             { $$ = nodo_sirve(@1.first_line, $2); }
+    : T_SIRVE lista_argumentos      { $$ = nodo_sirve(@1.first_line, $2); /* sirve a y b y c */ }
     ;
 
 /* ---------- Preparaciones (funciones) ---------- */
@@ -266,6 +275,23 @@ resto_si
           nodo_agregar_hijo(sino, nodo_si(@2.first_line, $3,
                                           nodo_bloque(NODO_ENTONCES, $5), $6));
           $$ = nodo_bloque(NODO_SINO, sino); }
+    ;
+
+/* ---------- Ciclos (Regla 7) ---------- */
+
+/*   repite i desde <inicio> hasta <final>:  ... fin.   (como un for)
+ *   mientras <condicion>:                   ... fin.   (como un while) */
+ciclo
+    : T_REPITE T_ID T_DESDE expresion T_HASTA expresion ':'
+        { abrir_bloque("el repite", @1.first_line); }
+      pasos T_FIN '.'
+        { cerrar_bloque();
+          $$ = nodo_repite(@1.first_line, $2, $4, $6, $9); free($2); }
+    | T_MIENTRAS expresion ':'
+        { abrir_bloque("el mientras", @1.first_line); }
+      pasos T_FIN '.'
+        { cerrar_bloque();
+          $$ = nodo_mientras(@1.first_line, $2, $5); }
     ;
 
 /* ---------- Bandejas (Regla 6) ---------- */

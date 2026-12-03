@@ -61,11 +61,6 @@ Nodo *nodo_asignacion(int linea, TipoAsignacion clase, Nodo *expresion,
   return nodo;
 }
 
-Nodo *nodo_sirve(int linea, Nodo *expresion) {
-  Nodo *nodo = nodo_nuevo(NODO_SIRVE, linea);
-  nodo_agregar_hijo(nodo, expresion);
-  return nodo;
-}
 
 Nodo *nodo_literal_porciones(int linea, int valor) {
   Nodo *nodo = nodo_nuevo(NODO_LITERAL, linea);
@@ -173,6 +168,13 @@ static void tomar_hijos(Nodo *nodo, Nodo *argumentos) {
   }
 }
 
+/* sirve a y b y c.  Los valores se muestran seguidos en una linea. */
+Nodo *nodo_sirve(int linea, Nodo *valores) {
+  Nodo *nodo = nodo_nuevo(NODO_SIRVE, linea);
+  tomar_hijos(nodo, valores);
+  return nodo;
+}
+
 Nodo *nodo_llamada(int linea, const char *nombre, Nodo *argumentos) {
   Nodo *nodo = nodo_nuevo(NODO_LLAMADA, linea);
   nodo->nombre = copiar_texto(nombre);
@@ -248,6 +250,30 @@ const char *comparacion_texto(TipoComparacion comparacion) {
   return "?";
 }
 
+Nodo *nodo_pide(int linea, const char *nombre, Nodo *indice) {
+  Nodo *nodo = nodo_nuevo(NODO_PIDE, linea);
+  nodo->nombre = copiar_texto(nombre);
+  nodo_agregar_hijo(nodo, indice);
+  return nodo;
+}
+
+Nodo *nodo_repite(int linea, const char *variable, Nodo *desde, Nodo *hasta,
+                  Nodo *pasos) {
+  Nodo *nodo = nodo_nuevo(NODO_REPITE, linea);
+  nodo->nombre = copiar_texto(variable);
+  nodo_agregar_hijo(nodo, desde);
+  nodo_agregar_hijo(nodo, hasta);
+  nodo_agregar_hijo(nodo, pasos);
+  return nodo;
+}
+
+Nodo *nodo_mientras(int linea, Nodo *condicion, Nodo *pasos) {
+  Nodo *nodo = nodo_nuevo(NODO_MIENTRAS, linea);
+  nodo_agregar_hijo(nodo, condicion);
+  nodo_agregar_hijo(nodo, pasos);
+  return nodo;
+}
+
 /* ------------------------------------------------------------------ */
 /* Descripcion de nodos                                                */
 /* ------------------------------------------------------------------ */
@@ -278,6 +304,9 @@ const char *ast_nombre_clase(TipoNodo clase) {
   case NODO_BANDEJA: return "Bandeja";
   case NODO_POSICION: return "Posición";
   case NODO_AGREGA: return "Agrega";
+  case NODO_PIDE: return "Pide";
+  case NODO_REPITE: return "Repite";
+  case NODO_MIENTRAS: return "Mientras";
   }
   return "?";
 }
@@ -413,6 +442,16 @@ static void describir_detalle(const Nodo *nodo, char *destino, int tamano) {
   case NODO_AGREGA:
     snprintf(destino, (size_t)tamano, "al final de %s", nodo->nombre);
     break;
+  case NODO_PIDE:
+    snprintf(destino, (size_t)tamano, "leer en %s%s", nodo->nombre,
+             nodo->num_hijos > 0 ? "[ ]" : "");
+    break;
+  case NODO_REPITE:
+    snprintf(destino, (size_t)tamano, "%s desde .. hasta ..", nodo->nombre);
+    break;
+  case NODO_MIENTRAS:
+    snprintf(destino, (size_t)tamano, "mientras la condición sea dorado");
+    break;
   }
 }
 
@@ -469,7 +508,8 @@ static void imprimir_rama(const Nodo *nodo, const char *prefijo, int es_ultimo,
   if (nodo->clase == NODO_DECLARACION || nodo->clase == NODO_ASIGNACION ||
       nodo->clase == NODO_SIRVE || nodo->clase == NODO_PREPARACION ||
       nodo->clase == NODO_ENTREGA || nodo->clase == NODO_SI ||
-      nodo->clase == NODO_AGREGA) {
+      nodo->clase == NODO_AGREGA || nodo->clase == NODO_PIDE ||
+      nodo->clase == NODO_REPITE || nodo->clase == NODO_MIENTRAS) {
     printf("   [línea %d]", nodo->linea);
   }
   printf("\n");

@@ -1,0 +1,4 @@
+Numeros: [34 y 12 y 89 y 5 y 67 y 23 y 91 y 4 y 50 y 18]
+El mayor es 91 y esta en la posicion 6
+El menor es 4 y esta en la posicion 7
+codigo de salida: 0

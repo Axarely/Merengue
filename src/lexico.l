@@ -92,6 +92,13 @@ NO_ASCII     [\x80-\xff]
 "y"{ESP}"ademas"/{FIN_PALABRA} { REGISTRAR("OPERADOR_LOGICO"); ENTREGAR(T_Y_ADEMAS); }
 "no"                        { REGISTRAR("OPERADOR_LOGICO"); ENTREGAR(T_NO); }
 
+ /* Entrada y ciclos (Regla 7) */
+"pide"                      { REGISTRAR("PALABRA_RESERVADA"); ENTREGAR(T_PIDE); }
+"repite"                    { REGISTRAR("PALABRA_RESERVADA"); ENTREGAR(T_REPITE); }
+"desde"                     { REGISTRAR("PALABRA_RESERVADA"); ENTREGAR(T_DESDE); }
+"hasta"                     { REGISTRAR("PALABRA_RESERVADA"); ENTREGAR(T_HASTA); }
+"mientras"                  { REGISTRAR("PALABRA_RESERVADA"); ENTREGAR(T_MIENTRAS); }
+
  /* Bandejas (Regla 6) */
 "bandeja"{ESP}"de"/{FIN_PALABRA} { REGISTRAR("PALABRA_RESERVADA"); ENTREGAR(T_BANDEJA_DE); }
 "agrega"                    { REGISTRAR("PALABRA_RESERVADA"); ENTREGAR(T_AGREGA); }

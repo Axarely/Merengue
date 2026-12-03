@@ -1,0 +1,6 @@
+harina
+huevos
+leche
+azucar
+mantequilla
+vainilla

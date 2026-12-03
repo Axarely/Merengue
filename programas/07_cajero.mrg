@@ -1,0 +1,74 @@
+~ =============================================================
+~  Programa 7: ATM (Cajero Automatico)
+~  1. Pide el PIN (1234) con un maximo de 3 intentos.
+~  2. Menu en ciclo: consultar, depositar, retirar, salir.
+~  3. No se aceptan montos negativos ni cero, ni retiros mayores
+~     que el saldo.
+~ =============================================================
+
+molde secreto porciones pin_correcto con 1234.
+molde secreto porciones intentos_maximos con 3.
+molde tazas saldo con 1000,0.
+
+~ ---- 1. Autenticacion ----
+molde porciones intentos con 0.
+molde punto autenticado con crudo.
+
+mientras intentos menor que intentos_maximos y ademas no autenticado:
+    molde porciones pin.
+    sirve "Ingrese su PIN:".
+    pide pin.
+    espolvorea 1 a intentos.
+    si pin igual a pin_correcto:
+        vierte dorado en autenticado.
+    sino:
+        sirve "PIN incorrecto. Intentos restantes: " y intentos_maximos - intentos.
+    fin.
+fin.
+
+~ ---- 2. Menu principal ----
+si no autenticado:
+    sirve "Cuenta bloqueada. Demasiados intentos.".
+sino:
+    sirve "Bienvenido.".
+    molde porciones opcion con 0.
+    mientras opcion distinto de 4:
+        sirve "".
+        sirve "1. Consultar saldo".
+        sirve "2. Depositar dinero".
+        sirve "3. Retirar dinero".
+        sirve "4. Salir".
+        sirve "Elija una opcion:".
+        pide opcion.
+
+        si opcion igual a 1:
+            sirve "Saldo actual: $" y saldo.
+        sino si opcion igual a 2:
+            molde tazas monto.
+            sirve "Monto a depositar:".
+            pide monto.
+            si monto menor o igual que 0:
+                sirve "No se permiten montos negativos ni cero.".
+            sino:
+                espolvorea monto a saldo.
+                sirve "Deposito exitoso. Saldo: $" y saldo.
+            fin.
+        sino si opcion igual a 3:
+            molde tazas monto.
+            sirve "Monto a retirar:".
+            pide monto.
+            si monto menor o igual que 0:
+                sirve "El monto tiene que ser mayor que cero.".
+            sino si monto mayor que saldo:
+                sirve "Fondos insuficientes. Saldo: $" y saldo.
+            sino:
+                raspa monto a saldo.
+                sirve "Retiro exitoso. Saldo: $" y saldo.
+            fin.
+        sino si opcion igual a 4:
+            sirve "Gracias por usar el cajero.".
+        sino:
+            sirve "Opcion no valida.".
+        fin.
+    fin.
+fin.

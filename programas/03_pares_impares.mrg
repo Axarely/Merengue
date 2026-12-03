@@ -1,0 +1,38 @@
+~ =============================================================
+~  Programa 3: Clasificador de Pares e Impares
+~  Pide 8 numeros enteros, los guarda en una bandeja y cuenta
+~  cuantos son pares y cuantos impares, y suma solo los pares.
+~ =============================================================
+
+~ Un numero es par si al dividirlo entre 2 no sobra nada.
+~ Como la division de porciones es entera (7 / 2 = 3), lo que sobra es:
+~     n - (n / 2) * 2
+preparacion es_par(porciones n) rinde punto:
+    entrega n - (n / 2) * 2 igual a 0.
+fin.
+
+molde bandeja de porciones numeros.
+repite i desde 1 hasta 8:
+    molde porciones numero.
+    sirve "Numero " y i y " de 8:".
+    pide numero.
+    agrega numero a numeros.
+fin.
+
+molde porciones pares con 0.
+molde porciones impares con 0.
+molde porciones suma_pares con 0.
+
+repite i desde 0 hasta cuantos(numeros) - 1:
+    si es_par(numeros[i]):
+        espolvorea 1 a pares.
+        espolvorea numeros[i] a suma_pares.
+    sino:
+        espolvorea 1 a impares.
+    fin.
+fin.
+
+sirve "Numeros: " y numeros.
+sirve "Pares: " y pares.
+sirve "Impares: " y impares.
+sirve "Suma de los pares: " y suma_pares.

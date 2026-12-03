@@ -1,0 +1,30 @@
+~ =============================================================
+~  Programa 6: Mini Punto de Venta (Arreglos Paralelos)
+~  Dos bandejas del mismo tamano: nombres y precios. La posicion i
+~  de una corresponde a la posicion i de la otra.
+~  Se elige un producto por su numero; con 0 se termina y se cobra.
+~ =============================================================
+
+molde bandeja de betun productos con ["Pan" y "Leche" y "Huevos" y "Café" y "Azúcar"].
+molde bandeja de tazas precios con [1,50 y 2,00 y 3,75 y 4,50 y 1,80].
+
+sirve "===== CATALOGO =====".
+repite i desde 0 hasta cuantos(productos) - 1:
+    sirve i + 1 y ". " y productos[i] y "  $" y precios[i].
+fin.
+
+molde tazas total con 0,0.
+molde porciones opcion con -1.
+
+mientras opcion distinto de 0:
+    sirve "Numero de producto (0 para terminar):".
+    pide opcion.
+    si opcion mayor o igual que 1 y ademas opcion menor o igual que cuantos(productos):
+        espolvorea precios[opcion - 1] a total.
+        sirve "Agregado: " y productos[opcion - 1] y ". Total: $" y total.
+    sino si opcion distinto de 0:
+        sirve "Ese producto no existe.".
+    fin.
+fin.
+
+sirve "Total a pagar: $" y total.

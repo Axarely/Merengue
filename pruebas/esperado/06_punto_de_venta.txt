@@ -1,0 +1,25 @@
+===== CATALOGO =====
+1. Pan  $1,5
+2. Leche  $2,0
+3. Huevos  $3,75
+4. Café  $4,5
+5. Azúcar  $1,8
+Numero de producto (0 para terminar):
+> 1
+Agregado: Pan. Total: $1,5
+Numero de producto (0 para terminar):
+> 3
+Agregado: Huevos. Total: $5,25
+Numero de producto (0 para terminar):
+> 9
+Ese producto no existe.
+Numero de producto (0 para terminar):
+> 4
+Agregado: Café. Total: $9,75
+Numero de producto (0 para terminar):
+> 1
+Agregado: Pan. Total: $11,25
+Numero de producto (0 para terminar):
+> 0
+Total a pagar: $11,25
+codigo de salida: 0

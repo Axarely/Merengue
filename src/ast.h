@@ -46,7 +46,12 @@ typedef enum {
   /* Bandejas (Regla 6) */
   NODO_BANDEJA,       /* [10 y 20 y 30]                               */
   NODO_POSICION,      /* huevos[1]                                    */
-  NODO_AGREGA         /* agrega 40 a huevos.                          */
+  NODO_AGREGA,        /* agrega 40 a huevos.                          */
+
+  /* Entrada y ciclos (Regla 7) */
+  NODO_PIDE,          /* pide nota.   pide notas[i].                  */
+  NODO_REPITE,        /* repite i desde a hasta b: ... fin.           */
+  NODO_MIENTRAS       /* mientras cond: ... fin.                      */
 } TipoNodo;
 
 typedef enum {
@@ -112,7 +117,8 @@ Nodo *nodo_declaracion(int linea, int es_secreto, TipoDato tipo,
                        const char *nombre, Nodo *valor_inicial);
 Nodo *nodo_asignacion(int linea, TipoAsignacion clase, Nodo *expresion,
                       const char *nombre);
-Nodo *nodo_sirve(int linea, Nodo *expresion);
+/* sirve a y b y c. (recibe la lista de valores) */
+Nodo *nodo_sirve(int linea, Nodo *valores);
 Nodo *nodo_literal_porciones(int linea, int valor);
 Nodo *nodo_literal_tazas(int linea, double valor);
 Nodo *nodo_literal_betun(int linea, const char *valor);
@@ -151,6 +157,12 @@ const char *comparacion_texto(TipoComparacion comparacion);
 Nodo *nodo_bandeja(int linea, Nodo *lista);
 Nodo *nodo_posicion(int linea, const char *nombre, Nodo *indice);
 Nodo *nodo_agrega(int linea, Nodo *valor, const char *nombre);
+
+/* Entrada y ciclos. indice puede ser NULL. */
+Nodo *nodo_pide(int linea, const char *nombre, Nodo *indice);
+Nodo *nodo_repite(int linea, const char *variable, Nodo *desde, Nodo *hasta,
+                  Nodo *pasos);
+Nodo *nodo_mientras(int linea, Nodo *condicion, Nodo *pasos);
 
 void nodo_agregar_hijo(Nodo *padre, Nodo *hijo);
 

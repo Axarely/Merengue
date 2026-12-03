@@ -5,7 +5,7 @@
   [línea 21] Error semántico: La mezcla se cortó: 'y ademas' une dos condiciones (punto), no punto con porciones.
   [línea 28] Error semántico: Ese molde no está en la mesa: 'aviso' no fue declarado (declara primero con: molde <tipo> aviso.)
   [línea 30] Error semántico: La preparación 'porcion' rinde porciones pero puede terminar sin entregar: revisa que el 'si' tenga 'sino' y que todos los caminos tengan entrega.
-  [línea 37] Error semántico: No se puede declarar la preparación 'adorno' dentro de un si: las preparaciones van en la receta principal.
+  [línea 37] Error semántico: No se puede declarar la preparación 'adorno' dentro de un si o un ciclo: las preparaciones van en la receta principal.
 
 Compilación detenida: la mezcla tiene errores semánticos.
 codigo de salida: 1

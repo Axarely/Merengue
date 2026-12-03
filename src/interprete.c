@@ -1,11 +1,15 @@
+#define _POSIX_C_SOURCE 200809L /* para isatty() */
+
 #include "interprete.h"
 #include "errores.h"
 #include "formato.h"
 
+#include <errno.h>
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 static TablaSimbolos *mesa;
 
@@ -380,29 +384,116 @@ static int ejecutar_agrega(const Nodo *nodo) {
   return 1;
 }
 
-static int ejecutar_sirve(const Nodo *nodo) {
-  Valor valor;
-  if (!evaluar(nodo->hijos[0], &valor)) return 0;
-  char texto[1024];
-  if (valor.es_bandeja) {
-    valor_a_texto(&valor, texto, sizeof(texto));
-    printf("%s\n", texto);
-    valor_liberar(&valor);
+/* ------------------------------------------------------------------ */
+/* Entrada del teclado (Regla 7)                                       */
+/* ------------------------------------------------------------------ */
+
+/*
+ * Convierte el texto escrito por el usuario en un valor del tipo pedido.
+ * Devuelve 0 si el texto no sirve para ese tipo.
+ */
+static int leer_valor(const char *texto, TipoDato tipo, Valor *salida) {
+  char *fin;
+  memset(salida, 0, sizeof(*salida));
+  salida->tipo = tipo;
+  switch (tipo) {
+  case TIPO_PORCIONES: {
+    errno = 0;
+    long numero = strtol(texto, &fin, 10);
+    if (fin == texto || *fin != '\0' || errno == ERANGE || numero > INT_MAX ||
+        numero < INT_MIN) {
+      return 0;
+    }
+    salida->porciones = (int)numero;
     return 1;
   }
-  switch (valor.tipo) {
-  case TIPO_BETUN:
-    printf("%s\n", valor.betun);
-    break;
-  case TIPO_CHISPA:
-    printf("%c\n", valor.chispa);
-    break;
-  default:
-    valor_a_texto(&valor, texto, sizeof(texto));
-    printf("%s\n", texto);
-    break;
+  case TIPO_TAZAS: {
+    /* Se acepta 2,5 (como en Merengue) y tambien 2.5 */
+    char copia[1024];
+    snprintf(copia, sizeof(copia), "%s", texto);
+    char *coma = strchr(copia, ',');
+    if (coma != NULL) *coma = '.';
+    salida->tazas = strtod(copia, &fin);
+    return fin != copia && *fin == '\0';
   }
-  valor_liberar(&valor);
+  case TIPO_BETUN:
+    salida->betun = copiar_texto(texto);
+    return 1;
+  case TIPO_CHISPA:
+    salida->chispa = texto[0] != '\0' ? texto[0] : ' ';
+    return 1;
+  case TIPO_PUNTO:
+    if (strcmp(texto, "dorado") == 0) salida->punto = 1;
+    else if (strcmp(texto, "crudo") == 0) salida->punto = 0;
+    else return 0;
+    return 1;
+  default:
+    return 0;
+  }
+}
+
+static const char *pista_de_tipo(TipoDato tipo) {
+  switch (tipo) {
+  case TIPO_PORCIONES: return "un número entero, por ejemplo 7";
+  case TIPO_TAZAS: return "un número, por ejemplo 2,5";
+  case TIPO_PUNTO: return "dorado o crudo";
+  default: return "un valor";
+  }
+}
+
+/* pide nombre.   pide bandeja[posicion].   (como scanf en C) */
+static int ejecutar_pide(const Nodo *nodo) {
+  Simbolo *simbolo = tabla_simbolo(mesa, nodo->simbolo);
+  if (simbolo == NULL) return 0;
+  Valor *destino = &simbolo->valor;
+  if (nodo->num_hijos > 0) {
+    destino = elemento_de_bandeja(nodo, nodo->hijos[0]);
+    if (destino == NULL) return 0;
+  }
+
+  char linea[1024];
+  for (;;) {
+    fflush(stdout);
+    if (fgets(linea, sizeof(linea), stdin) == NULL) {
+      reportar_error(FASE_EJECUCION, nodo->linea,
+                     "se acabaron los datos de entrada: 'pide %s' no recibió "
+                     "nada.",
+                     nodo->nombre);
+      return 0;
+    }
+    linea[strcspn(linea, "\r\n")] = '\0';
+    /* Si los datos vienen de un archivo (< entradas.txt), se muestran para
+       que la salida se lea como si alguien los hubiera escrito. */
+    if (!isatty(fileno(stdin))) {
+      printf("> %s\n", linea);
+    }
+    Valor leido;
+    if (leer_valor(linea, simbolo->tipo, &leido)) {
+      valor_asignar(destino, &leido);
+      valor_liberar(&leido);
+      return 1;
+    }
+    printf("  Eso no sirve: escribe %s.\n", pista_de_tipo(simbolo->tipo));
+  }
+}
+
+/* sirve a y b y c.  Muestra los valores seguidos y termina la linea. */
+static int ejecutar_sirve(const Nodo *nodo) {
+  for (int i = 0; i < nodo->num_hijos; i++) {
+    Valor valor;
+    if (!evaluar(nodo->hijos[i], &valor)) return 0;
+    char texto[1024];
+    if (!valor.es_bandeja && valor.tipo == TIPO_BETUN) {
+      printf("%s", valor.betun); /* el texto se muestra sin comillas */
+    } else if (!valor.es_bandeja && valor.tipo == TIPO_CHISPA) {
+      printf("%c", valor.chispa);
+    } else {
+      valor_a_texto(&valor, texto, sizeof(texto));
+      printf("%s", texto);
+    }
+    valor_liberar(&valor);
+  }
+  printf("\n");
   return 1;
 }
 
@@ -531,6 +622,42 @@ static Resultado ejecutar_instrucciones(Nodo *const *instrucciones, int cantidad
     case NODO_PREPARACION:
       /* Solo es la definicion: se ejecuta cuando alguien la llama. */
       break;
+    case NODO_PIDE: ok = ejecutar_pide(instruccion); break;
+    case NODO_REPITE: {
+      /* Regla 7: repite i desde a hasta b  (como for (i = a; i <= b; i++)) */
+      Valor desde, hasta;
+      if (!evaluar(instruccion->hijos[0], &desde)) return EJ_ERROR;
+      if (!evaluar(instruccion->hijos[1], &hasta)) return EJ_ERROR;
+      Simbolo *contador = tabla_simbolo(mesa, instruccion->simbolo);
+      const Nodo *pasos = instruccion->hijos[2];
+      for (long i = desde.porciones; i <= hasta.porciones; i++) {
+        contador->valor.porciones = (int)i;
+        Resultado r = ejecutar_instrucciones(pasos->hijos, pasos->num_hijos,
+                                             entregado);
+        if (r != EJ_OK) return r;
+      }
+      break;
+    }
+    case NODO_MIENTRAS: {
+      /* Regla 7: mientras cond  (como while) */
+      const Nodo *pasos = instruccion->hijos[1];
+      long vueltas = 0;
+      for (;;) {
+        Valor condicion;
+        if (!evaluar(instruccion->hijos[0], &condicion)) return EJ_ERROR;
+        if (!condicion.punto) break;
+        if (++vueltas > 1000000) {
+          reportar_error(FASE_EJECUCION, instruccion->linea,
+                         "el 'mientras' dio más de un millón de vueltas: "
+                         "parece que nunca se vuelve crudo.");
+          return EJ_ERROR;
+        }
+        Resultado r = ejecutar_instrucciones(pasos->hijos, pasos->num_hijos,
+                                             entregado);
+        if (r != EJ_OK) return r;
+      }
+      break;
+    }
     case NODO_SI: {
       /* Regla 5: se evalua la condicion y se corre uno de los dos bloques. */
       Valor condicion;

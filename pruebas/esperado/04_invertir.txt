@@ -1,0 +1,15 @@
+Palabra 1 de 6:
+> harina
+Palabra 2 de 6:
+> huevos
+Palabra 3 de 6:
+> leche
+Palabra 4 de 6:
+> azucar
+Palabra 5 de 6:
+> mantequilla
+Palabra 6 de 6:
+> vainilla
+Original:  ["harina" y "huevos" y "leche" y "azucar" y "mantequilla" y "vainilla"]
+Invertida: ["vainilla" y "mantequilla" y "azucar" y "leche" y "huevos" y "harina"]
+codigo de salida: 0
