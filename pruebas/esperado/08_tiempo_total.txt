@@ -1,0 +1,10 @@
+1. Hacer la masa: 15 min
+2. Refrigerar la masa: 30 min
+3. Hornear la base: 20 min
+4. Preparar el relleno: 10 min
+5. Hacer el merengue: 15 min
+6. Dorar el merengue: 8 min
+Tiempo total: 98 minutos
+Es decir: 1 hora(s) y 38 minuto(s)
+El paso mas largo es: Refrigerar la masa
+codigo de salida: 0

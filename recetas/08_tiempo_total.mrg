@@ -1,0 +1,30 @@
+~ =============================================================
+~  Receta 8: Tiempo total de una receta
+~  Suma los minutos de cada paso de la receta de pie de limon y
+~  muestra el total en horas y minutos.
+~ =============================================================
+
+molde bandeja de betun pasos con ["Hacer la masa" y "Refrigerar la masa" y "Hornear la base" y "Preparar el relleno" y "Hacer el merengue" y "Dorar el merengue"].
+molde bandeja de porciones minutos con [15 y 30 y 20 y 10 y 15 y 8].
+
+molde porciones total con 0.
+repite i desde 0 hasta cuantos(pasos) - 1:
+    sirve i + 1 y ". " y pasos[i] y ": " y minutos[i] y " min".
+    espolvorea minutos[i] a total.
+fin.
+
+~ 98 minutos = 1 hora y 38 minutos (la division de porciones es entera)
+molde porciones horas con total / 60.
+molde porciones resto con total - horas * 60.
+
+sirve "Tiempo total: " y total y " minutos".
+sirve "Es decir: " y horas y " hora(s) y " y resto y " minuto(s)".
+
+~ El paso mas largo
+molde porciones mas_largo con 0.
+repite i desde 1 hasta cuantos(pasos) - 1:
+    si minutos[i] mayor que minutos[mas_largo]:
+        vierte i en mas_largo.
+    fin.
+fin.
+sirve "El paso mas largo es: " y pasos[mas_largo].

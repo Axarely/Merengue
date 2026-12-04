@@ -1,0 +1,8 @@
+Cuantas galletas quiere hornear?
+> 30
+Tandas: 3
+Tiempo de horno: 36 minutos
+  Tanda 1: 12 galletas
+  Tanda 2: 12 galletas
+  Tanda 3: 6 galletas
+codigo de salida: 0

@@ -295,7 +295,7 @@ make
 
 ## Recetas de ejemplo
 
-La carpeta `recetas/` tiene 7 programas que muestran para qué sirve Merengue en una pastelería. Los que piden datos se pueden correr escribiendo con el teclado, o con los datos de ejemplo de `recetas/entradas/`:
+La carpeta `recetas/` tiene 10 programas que muestran para qué sirve Merengue en una pastelería. Los que piden datos se pueden correr escribiendo con el teclado, o con los datos de ejemplo de `recetas/entradas/`:
 
 ```bash
 ./merengue -q recetas/01_escalar_receta.mrg                                       # escribiendo los datos
@@ -311,6 +311,9 @@ La carpeta `recetas/` tiene 7 programas que muestran para qué sirve Merengue en
 | `05_lista_compras.mrg` | Compara la receta con la alacena y arma la lista de lo que falta | `repite`, `si`, `agrega` |
 | `06_pedidos_pasteleria.mrg` | Recibe pedidos del día y hace el cierre de caja | `mientras`, bandejas paralelas, `vierte` en una posición |
 | `07_decorar_pastel.mrg` | Arma el mensaje de betún, dibuja las velas y elige la decoración | `espolvorea` con texto, `mientras`, `si` |
+| `08_tiempo_total.mrg` | Suma los minutos de cada paso, da el total en horas y minutos y el paso más largo | `repite`, bandejas, división entera |
+| `09_repartir_pastel.mrg` | Reparte las porciones entre los invitados y dice cuántas sobran | preparación con `pide` y `mientras`, `si` |
+| `10_tandas_galletas.mrg` | Calcula cuántas tandas de horno hacen falta y cuántas galletas van en cada una | preparación, `repite`, `raspa` |
 
 `make pruebas` corre todos los ejemplos y recetas con sus datos y compara la salida.
 

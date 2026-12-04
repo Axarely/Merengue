@@ -1,0 +1,34 @@
+~ =============================================================
+~  Receta 9: Repartir un pastel
+~  Pide en cuantas porciones se corto el pastel y cuantos invitados
+~  hay. Dice cuantas porciones le tocan a cada uno y cuantas sobran.
+~ =============================================================
+
+preparacion pedir_positivo(betun pregunta) rinde porciones:
+    molde porciones numero con 0.
+    mientras numero menor o igual que 0:
+        sirve pregunta.
+        pide numero.
+        si numero menor o igual que 0:
+            sirve "Tiene que ser mayor que 0.".
+        fin.
+    fin.
+    entrega numero.
+fin.
+
+molde porciones porciones_pastel con pedir_positivo("En cuantas porciones corto el pastel?").
+molde porciones invitados con pedir_positivo("Cuantos invitados hay?").
+
+molde porciones por_persona con porciones_pastel / invitados.
+molde porciones sobran con porciones_pastel - por_persona * invitados.
+
+si por_persona igual a 0:
+    sirve "No alcanza: faltan " y invitados - porciones_pastel y " porciones.".
+sino:
+    sirve "A cada invitado le tocan " y por_persona y " porcion(es).".
+    si sobran mayor que 0:
+        sirve "Sobran " y sobran y " porcion(es) para el anfitrion.".
+    sino:
+        sirve "No sobra nada, quedo exacto.".
+    fin.
+fin.

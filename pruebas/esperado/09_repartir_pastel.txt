@@ -1,0 +1,10 @@
+En cuantas porciones corto el pastel?
+> 16
+Cuantos invitados hay?
+> 0
+Tiene que ser mayor que 0.
+Cuantos invitados hay?
+> 5
+A cada invitado le tocan 3 porcion(es).
+Sobran 1 porcion(es) para el anfitrion.
+codigo de salida: 0

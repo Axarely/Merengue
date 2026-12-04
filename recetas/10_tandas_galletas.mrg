@@ -1,0 +1,36 @@
+~ =============================================================
+~  Receta 10: Tandas de galletas
+~  En la bandeja del horno caben 12 galletas y cada tanda dura 12
+~  minutos. Pide cuantas galletas se quieren y calcula las tandas,
+~  el tiempo de horno y cuantas galletas van en cada tanda.
+~ =============================================================
+
+molde secreto porciones por_bandeja con 12.
+molde secreto porciones minutos_por_tanda con 12.
+
+~ Tandas necesarias: se redondea hacia arriba (25 galletas -> 3 tandas)
+preparacion tandas(porciones galletas) rinde porciones:
+    entrega (galletas + por_bandeja - 1) / por_bandeja.
+fin.
+
+molde porciones galletas.
+sirve "Cuantas galletas quiere hornear?".
+pide galletas.
+
+si galletas menor o igual que 0:
+    sirve "No hay galletas que hornear.".
+sino:
+    molde porciones total_tandas con tandas(galletas).
+    sirve "Tandas: " y total_tandas.
+    sirve "Tiempo de horno: " y total_tandas * minutos_por_tanda y " minutos".
+
+    molde porciones faltan con galletas.
+    repite tanda desde 1 hasta total_tandas:
+        molde porciones en_esta con por_bandeja.
+        si faltan menor que por_bandeja:
+            vierte faltan en en_esta.
+        fin.
+        sirve "  Tanda " y tanda y ": " y en_esta y " galletas".
+        raspa en_esta a faltan.
+    fin.
+fin.
