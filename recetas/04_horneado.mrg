@@ -1,0 +1,46 @@
+~ =============================================================
+~  Receta 4: Tiempo y temperatura de horneado
+~  Segun el postre que se escriba, dice a cuantos grados y cuantos
+~  minutos va al horno.
+~ =============================================================
+
+preparacion temperatura(betun postre) rinde porciones:
+    si postre igual a "merengue":
+        entrega 100.
+    sino si postre igual a "galletas":
+        entrega 180.
+    sino si postre igual a "queque":
+        entrega 175.
+    sino si postre igual a "pan":
+        entrega 200.
+    sino:
+        entrega 0.
+    fin.
+fin.
+
+preparacion minutos(betun postre) rinde porciones:
+    si postre igual a "merengue":
+        entrega 90.
+    sino si postre igual a "galletas":
+        entrega 12.
+    sino si postre igual a "queque":
+        entrega 45.
+    sino si postre igual a "pan":
+        entrega 30.
+    sino:
+        entrega 0.
+    fin.
+fin.
+
+molde betun postre.
+sirve "Que postre va a hornear? (merengue, galletas, queque o pan)".
+pide postre.
+
+si temperatura(postre) igual a 0:
+    sirve "No conozco ese postre.".
+sino:
+    sirve postre y ": " y temperatura(postre) y " grados por " y minutos(postre) y " minutos.".
+    si minutos(postre) mayor que 60:
+        sirve "Consejo: no abra el horno, es un horneado largo.".
+    fin.
+fin.

@@ -1,0 +1,5 @@
+Que postre va a hornear? (merengue, galletas, queque o pan)
+> merengue
+merengue: 100 grados por 90 minutos.
+Consejo: no abra el horno, es un horneado largo.
+codigo de salida: 0

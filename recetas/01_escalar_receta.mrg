@@ -1,0 +1,27 @@
+~ =============================================================
+~  Receta 1: Escalar una receta
+~  La receta base de queque rinde 8 porciones. El programa pide
+~  cuantas porciones se quieren y ajusta cada ingrediente.
+~ =============================================================
+
+molde secreto porciones porciones_base con 8.
+molde bandeja de betun ingredientes con ["tazas de harina" y "tazas de azucar" y "huevos" y "tazas de leche" y "cucharadas de mantequilla"].
+molde bandeja de tazas cantidades con [2,0 y 1,5 y 4,0 y 1,0 y 6,0].
+
+~ Pedir las porciones; no se aceptan 0 ni negativos.
+molde porciones deseadas con 0.
+mientras deseadas menor o igual que 0:
+    sirve "Cuantas porciones quiere preparar?".
+    pide deseadas.
+    si deseadas menor o igual que 0:
+        sirve "Tiene que ser al menos 1 porcion.".
+    fin.
+fin.
+
+~ Factor: si se quieren 12 porciones y la base es 8, todo se multiplica por 1,5.
+molde tazas factor con deseadas / 1,0 / porciones_base.
+
+sirve "Receta de queque para " y deseadas y " porciones:".
+repite i desde 0 hasta cuantos(ingredientes) - 1:
+    sirve "  - " y cantidades[i] * factor y " " y ingredientes[i].
+fin.

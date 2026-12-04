@@ -1,0 +1,11 @@
+Costo de cada ingrediente:
+  Harina (kg): 600,0 colones
+  Azucar (kg): 270,0 colones
+  Huevos: 600,0 colones
+  Mantequilla (kg): 1000,0 colones
+  Chocolate (kg): 1200,0 colones
+Costo total del pastel: 3670,0 colones
+Que porcentaje de ganancia quiere?
+> 40
+Precio de venta: 5138,0 colones
+codigo de salida: 0

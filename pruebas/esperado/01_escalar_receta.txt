@@ -1,0 +1,12 @@
+Cuantas porciones quiere preparar?
+> 0
+Tiene que ser al menos 1 porcion.
+Cuantas porciones quiere preparar?
+> 12
+Receta de queque para 12 porciones:
+  - 3,0 tazas de harina
+  - 2,25 tazas de azucar
+  - 6,0 huevos
+  - 1,5 tazas de leche
+  - 9,0 cucharadas de mantequilla
+codigo de salida: 0

@@ -1,0 +1,45 @@
+~ =============================================================
+~  Receta 6: Pedidos de una pasteleria
+~  Muestra el menu, recibe pedidos hasta que se escriba 0 y al final
+~  dice cuanto se vendio en el dia y cuantas unidades de cada postre.
+~ =============================================================
+
+molde bandeja de betun postres con ["Cupcake" y "Rebanada de queque" y "Galleta" y "Pie de limon"].
+molde bandeja de tazas precios con [1200,0 y 1800,0 y 500,0 y 2500,0].
+molde bandeja de porciones vendidos con [0 y 0 y 0 y 0].
+
+sirve "===== MENU =====".
+repite i desde 0 hasta cuantos(postres) - 1:
+    sirve i + 1 y ". " y postres[i] y " - " y precios[i] y " colones".
+fin.
+
+molde tazas total_dia con 0,0.
+molde porciones pedidos con 0.
+molde porciones eleccion con -1.
+
+mientras eleccion distinto de 0:
+    sirve "Numero de postre (0 para cerrar la caja):".
+    pide eleccion.
+    si eleccion mayor o igual que 1 y ademas eleccion menor o igual que cuantos(postres):
+        molde porciones unidades.
+        sirve "Cuantas unidades?".
+        pide unidades.
+        si unidades mayor que 0:
+            vierte vendidos[eleccion - 1] + unidades en vendidos[eleccion - 1].
+            espolvorea precios[eleccion - 1] * unidades a total_dia.
+            espolvorea 1 a pedidos.
+            sirve "Pedido anotado: " y unidades y " x " y postres[eleccion - 1].
+        sino:
+            sirve "Las unidades tienen que ser mayores que 0.".
+        fin.
+    sino si eleccion distinto de 0:
+        sirve "Ese postre no esta en el menu.".
+    fin.
+fin.
+
+sirve "===== CIERRE DE CAJA =====".
+repite i desde 0 hasta cuantos(postres) - 1:
+    sirve postres[i] y ": " y vendidos[i] y " unidades".
+fin.
+sirve "Pedidos: " y pedidos.
+sirve "Total vendido: " y total_dia y " colones".

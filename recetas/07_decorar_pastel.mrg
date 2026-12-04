@@ -1,0 +1,43 @@
+~ =============================================================
+~  Receta 7: Decorar un pastel de cumpleanos
+~  Pide el nombre y la edad, arma el mensaje de betun, dibuja las
+~  velas y elige la decoracion segun la edad.
+~ =============================================================
+
+molde betun nombre.
+molde porciones edad.
+
+sirve "Para quien es el pastel?".
+pide nombre.
+sirve "Cuantos anos cumple?".
+pide edad.
+
+~ El mensaje se arma espolvoreando texto sobre el betun.
+molde betun mensaje con "Feliz cumple, ".
+espolvorea nombre a mensaje.
+espolvorea "!" a mensaje.
+
+~ Una vela por cada ano (maximo 20 para que quepan en el pastel).
+molde porciones velas con edad.
+si velas mayor que 20:
+    vierte 20 en velas.
+fin.
+molde betun dibujo_velas con "".
+molde porciones puestas con 0.
+mientras puestas menor que velas:
+    espolvorea "i" a dibujo_velas.
+    espolvorea 1 a puestas.
+fin.
+
+molde betun decoracion.
+si edad menor que 12:
+    vierte "chispas de colores" en decoracion.
+sino si edad menor que 18:
+    vierte "galletas y chocolate" en decoracion.
+sino:
+    vierte "flores de merengue" en decoracion.
+fin.
+
+sirve "   " y dibujo_velas.
+sirve "  [ " y mensaje y " ]".
+sirve "Velas: " y velas y "   Decoracion: " y decoracion.

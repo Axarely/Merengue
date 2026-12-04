@@ -1,6 +1,6 @@
 #!/bin/sh
-# Corre cada receta de ejemplos/ y programas/ con -q y compara la salida con
-# pruebas/esperado/. Si existe programas/entradas/<nombre>.txt, se usa como
+# Corre cada receta de ejemplos/ y recetas/ con -q y compara la salida con
+# pruebas/esperado/. Si existe recetas/entradas/<nombre>.txt, se usa como
 # lo que el usuario escribe con el teclado.
 # Uso: sh pruebas/correr_pruebas.sh                (desde la carpeta del proyecto)
 #      sh pruebas/correr_pruebas.sh --actualizar   (regenera las salidas esperadas)
@@ -8,11 +8,11 @@
 pasaron=0
 fallaron=0
 
-for receta in ejemplos/*.mrg programas/*.mrg; do
+for receta in ejemplos/*.mrg recetas/*.mrg; do
   [ -f "$receta" ] || continue
   nombre=$(basename "$receta" .mrg)
   esperado="pruebas/esperado/$nombre.txt"
-  entrada="programas/entradas/$nombre.txt"
+  entrada="recetas/entradas/$nombre.txt"
   [ -f "$entrada" ] || entrada=/dev/null
   obtenido=$(./merengue -q "$receta" < "$entrada" 2>&1; echo "codigo de salida: $?")
 

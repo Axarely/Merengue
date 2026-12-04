@@ -1,0 +1,38 @@
+===== MENU =====
+1. Cupcake - 1200,0 colones
+2. Rebanada de queque - 1800,0 colones
+3. Galleta - 500,0 colones
+4. Pie de limon - 2500,0 colones
+Numero de postre (0 para cerrar la caja):
+> 1
+Cuantas unidades?
+> 3
+Pedido anotado: 3 x Cupcake
+Numero de postre (0 para cerrar la caja):
+> 4
+Cuantas unidades?
+> 1
+Pedido anotado: 1 x Pie de limon
+Numero de postre (0 para cerrar la caja):
+> 9
+Ese postre no esta en el menu.
+Numero de postre (0 para cerrar la caja):
+> 3
+Cuantas unidades?
+> 0
+Las unidades tienen que ser mayores que 0.
+Numero de postre (0 para cerrar la caja):
+> 1
+Cuantas unidades?
+> 2
+Pedido anotado: 2 x Cupcake
+Numero de postre (0 para cerrar la caja):
+> 0
+===== CIERRE DE CAJA =====
+Cupcake: 5 unidades
+Rebanada de queque: 0 unidades
+Galleta: 0 unidades
+Pie de limon: 1 unidades
+Pedidos: 3
+Total vendido: 8500,0 colones
+codigo de salida: 0

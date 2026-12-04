@@ -1,4 +1,0 @@
-Nombre del invitado:
-> Carlos
-Acceso permitido. Asiento numero 4
-codigo de salida: 0

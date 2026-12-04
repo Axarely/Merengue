@@ -1,0 +1,28 @@
+~ =============================================================
+~  Receta 3: Convertir tazas a gramos
+~  Una taza no pesa lo mismo para todos los ingredientes. El programa
+~  muestra la lista, pide el ingrediente y las tazas, y da los gramos.
+~ =============================================================
+
+molde bandeja de betun ingredientes con ["Harina" y "Azucar" y "Mantequilla" y "Cacao en polvo" y "Leche"].
+molde bandeja de porciones gramos_por_taza con [125 y 200 y 227 y 100 y 240].
+
+preparacion a_gramos(tazas cantidad y porciones gramos) rinde tazas:
+    entrega cantidad * gramos.
+fin.
+
+repite i desde 0 hasta cuantos(ingredientes) - 1:
+    sirve i + 1 y ". " y ingredientes[i].
+fin.
+
+molde porciones eleccion con 0.
+mientras eleccion menor que 1 o eleccion mayor que cuantos(ingredientes):
+    sirve "Elija el numero del ingrediente:".
+    pide eleccion.
+fin.
+
+molde tazas cantidad.
+sirve "Cuantas tazas?".
+pide cantidad.
+
+sirve cantidad y " tazas de " y ingredientes[eleccion - 1] y " son " y a_gramos(cantidad y gramos_por_taza[eleccion - 1]) y " gramos".

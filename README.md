@@ -293,26 +293,26 @@ make
 | `make demo` | Corre la receta de los cupcakes con todas las fases |
 | `make pruebas` | Corre todos los ejemplos y compara con la salida esperada |
 
-## Programas de prueba
+## Recetas de ejemplo
 
-La carpeta `programas/` tiene los 7 programas del documento *Pruebas para el compilador*. Los que piden datos se pueden correr escribiendo con el teclado, o con los datos de ejemplo de `programas/entradas/`:
+La carpeta `recetas/` tiene 7 programas que muestran para qué sirve Merengue en una pastelería. Los que piden datos se pueden correr escribiendo con el teclado, o con los datos de ejemplo de `recetas/entradas/`:
 
 ```bash
-./merengue -q programas/01_calificaciones.mrg                                      # escribiendo los datos
-./merengue -q programas/01_calificaciones.mrg < programas/entradas/01_calificaciones.txt   # con datos de ejemplo
+./merengue -q recetas/01_escalar_receta.mrg                                       # escribiendo los datos
+./merengue -q recetas/01_escalar_receta.mrg < recetas/entradas/01_escalar_receta.txt   # con datos de ejemplo
 ```
 
-| Programa | Qué hace | Usa |
+| Receta | Qué hace | Usa |
 | --- | --- | --- |
-| `01_calificaciones.mrg` | Pide 5 notas, calcula el promedio y cuenta aprobados (≥ 60) y reprobados | `pide`, `repite`, bandeja, `si` |
-| `02_mayor_menor.mrg` | Encuentra el mayor y el menor de 10 números y su posición, sin max/min | `repite`, bandeja, `si` |
-| `03_pares_impares.mrg` | Pide 8 números, cuenta pares e impares y suma los pares | preparación, `repite`, bandeja |
-| `04_invertir.mrg` | Pide 6 palabras y crea una bandeja con el orden invertido | `repite`, dos bandejas |
-| `05_invitados.mrg` | Busca un nombre en la lista de 7 invitados (búsqueda lineal) | `pide`, `repite`, `si` |
-| `06_punto_de_venta.mrg` | Catálogo con bandejas paralelas, elegir productos y cobrar el total | `mientras`, bandejas paralelas |
-| `07_cajero.mrg` | ATM: PIN con 3 intentos y menú para consultar, depositar y retirar | `mientras`, `si`, validaciones |
+| `01_escalar_receta.mrg` | Ajusta las cantidades de una receta de 8 porciones a las porciones que se pidan | `pide`, `mientras`, `repite`, bandejas |
+| `02_costo_pastel.mrg` | Calcula el costo de cada ingrediente, el total y el precio de venta con ganancia | preparación, `repite`, bandejas |
+| `03_convertir_medidas.mrg` | Convierte tazas a gramos según el ingrediente | preparación, `mientras`, bandejas |
+| `04_horneado.mrg` | Dice la temperatura y los minutos de horneado según el postre | preparaciones, `si` / `sino si` |
+| `05_lista_compras.mrg` | Compara la receta con la alacena y arma la lista de lo que falta | `repite`, `si`, `agrega` |
+| `06_pedidos_pasteleria.mrg` | Recibe pedidos del día y hace el cierre de caja | `mientras`, bandejas paralelas, `vierte` en una posición |
+| `07_decorar_pastel.mrg` | Arma el mensaje de betún, dibuja las velas y elige la decoración | `espolvorea` con texto, `mientras`, `si` |
 
-`make pruebas` corre todos los ejemplos y programas con sus datos y compara la salida.
+`make pruebas` corre todos los ejemplos y recetas con sus datos y compara la salida.
 
 ## Las fases del compilador
 

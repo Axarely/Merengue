@@ -1,0 +1,28 @@
+~ =============================================================
+~  Receta 2: Costo de un pastel
+~  Suma lo que cuesta cada ingrediente (cantidad x precio) y calcula
+~  el precio de venta con la ganancia que pida el usuario.
+~ =============================================================
+
+molde bandeja de betun ingredientes con ["Harina (kg)" y "Azucar (kg)" y "Huevos" y "Mantequilla (kg)" y "Chocolate (kg)"].
+molde bandeja de tazas cantidades con [0,5 y 0,3 y 4,0 y 0,25 y 0,2].
+molde bandeja de tazas precios con [1200,0 y 900,0 y 150,0 y 4000,0 y 6000,0].
+
+preparacion costo(tazas cantidad y tazas precio) rinde tazas:
+    entrega cantidad * precio.
+fin.
+
+molde tazas total con 0,0.
+sirve "Costo de cada ingrediente:".
+repite i desde 0 hasta cuantos(ingredientes) - 1:
+    molde tazas parcial con costo(cantidades[i] y precios[i]).
+    sirve "  " y ingredientes[i] y ": " y parcial y " colones".
+    espolvorea parcial a total.
+fin.
+sirve "Costo total del pastel: " y total y " colones".
+
+molde tazas ganancia.
+sirve "Que porcentaje de ganancia quiere?".
+pide ganancia.
+molde tazas precio_venta con total + total * ganancia / 100.
+sirve "Precio de venta: " y precio_venta y " colones".

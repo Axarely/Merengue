@@ -1,0 +1,8 @@
+Para quien es el pastel?
+> Ana
+Cuantos anos cumple?
+> 9
+   iiiiiiiii
+  [ Feliz cumple, Ana! ]
+Velas: 9   Decoracion: chispas de colores
+codigo de salida: 0

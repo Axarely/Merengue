@@ -1,0 +1,30 @@
+~ =============================================================
+~  Receta 5: Lista de compras
+~  La receta necesita ciertas cantidades. El programa pregunta cuanto
+~  hay en la alacena y arma la lista de lo que falta comprar.
+~ =============================================================
+
+molde bandeja de betun ingredientes con ["huevos" y "tazas de harina" y "tazas de azucar" y "barras de mantequilla"].
+molde bandeja de tazas necesarias con [4,0 y 3,0 y 1,5 y 2,0].
+
+molde bandeja de betun por_comprar.
+molde bandeja de tazas cuanto_comprar.
+
+repite i desde 0 hasta cuantos(ingredientes) - 1:
+    molde tazas en_alacena.
+    sirve "Cuanto hay de " y ingredientes[i] y "? (la receta necesita " y necesarias[i] y ")".
+    pide en_alacena.
+    si en_alacena menor que necesarias[i]:
+        agrega ingredientes[i] a por_comprar.
+        agrega necesarias[i] - en_alacena a cuanto_comprar.
+    fin.
+fin.
+
+si cuantos(por_comprar) igual a 0:
+    sirve "Tiene todo! Puede empezar a hornear.".
+sino:
+    sirve "Lista de compras:".
+    repite i desde 0 hasta cuantos(por_comprar) - 1:
+        sirve "  - " y cuanto_comprar[i] y " " y por_comprar[i].
+    fin.
+fin.

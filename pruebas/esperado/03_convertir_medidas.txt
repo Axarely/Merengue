@@ -1,0 +1,13 @@
+1. Harina
+2. Azucar
+3. Mantequilla
+4. Cacao en polvo
+5. Leche
+Elija el numero del ingrediente:
+> 7
+Elija el numero del ingrediente:
+> 3
+Cuantas tazas?
+> 2,5
+2,5 tazas de Mantequilla son 567,5 gramos
+codigo de salida: 0

@@ -1,0 +1,12 @@
+Cuanto hay de huevos? (la receta necesita 4,0)
+> 6
+Cuanto hay de tazas de harina? (la receta necesita 3,0)
+> 1
+Cuanto hay de tazas de azucar? (la receta necesita 1,5)
+> 1,5
+Cuanto hay de barras de mantequilla? (la receta necesita 2,0)
+> 0,5
+Lista de compras:
+  - 2,0 tazas de harina
+  - 1,5 barras de mantequilla
+codigo de salida: 0
