@@ -295,12 +295,55 @@ make
 
 ## Recetas de ejemplo
 
-La carpeta `recetas/` tiene 10 programas que muestran para qué sirve Merengue en una pastelería. Los que piden datos se pueden correr escribiendo con el teclado, o con los datos de ejemplo de `recetas/entradas/`:
+La carpeta `recetas/` tiene 10 programas que muestran para qué sirve Merengue en una pastelería.
+
+### Cómo correr las recetas
+
+Primero se compila una sola vez, desde la carpeta del proyecto:
 
 ```bash
-./merengue -q recetas/01_escalar_receta.mrg                                       # escribiendo los datos
-./merengue -q recetas/01_escalar_receta.mrg < recetas/entradas/01_escalar_receta.txt   # con datos de ejemplo
+make
 ```
+
+Después se corre cada receta con `./merengue -q`. La opción `-q` muestra solo lo que hace la receta, sin las tablas de las fases. Las que piden datos esperan a que se escriban con el teclado:
+
+```bash
+./merengue -q recetas/01_escalar_receta.mrg
+./merengue -q recetas/02_costo_pastel.mrg
+./merengue -q recetas/03_convertir_medidas.mrg
+./merengue -q recetas/04_horneado.mrg
+./merengue -q recetas/05_lista_compras.mrg
+./merengue -q recetas/06_pedidos_pasteleria.mrg
+./merengue -q recetas/07_decorar_pastel.mrg
+./merengue -q recetas/08_tiempo_total.mrg
+./merengue -q recetas/09_repartir_pastel.mrg
+./merengue -q recetas/10_tandas_galletas.mrg
+```
+
+Para no escribir los datos, cada receta que pide datos tiene unos de ejemplo en `recetas/entradas/`, y se le pasan con `<`:
+
+```bash
+./merengue -q recetas/01_escalar_receta.mrg < recetas/entradas/01_escalar_receta.txt
+./merengue -q recetas/02_costo_pastel.mrg < recetas/entradas/02_costo_pastel.txt
+./merengue -q recetas/03_convertir_medidas.mrg < recetas/entradas/03_convertir_medidas.txt
+./merengue -q recetas/04_horneado.mrg < recetas/entradas/04_horneado.txt
+./merengue -q recetas/05_lista_compras.mrg < recetas/entradas/05_lista_compras.txt
+./merengue -q recetas/06_pedidos_pasteleria.mrg < recetas/entradas/06_pedidos_pasteleria.txt
+./merengue -q recetas/07_decorar_pastel.mrg < recetas/entradas/07_decorar_pastel.txt
+./merengue -q recetas/08_tiempo_total.mrg
+./merengue -q recetas/09_repartir_pastel.mrg < recetas/entradas/09_repartir_pastel.txt
+./merengue -q recetas/10_tandas_galletas.mrg < recetas/entradas/10_tandas_galletas.txt
+```
+
+La receta 08 no pide datos, por eso no lleva `<`.
+
+Para ver todas las fases del compilador de una receta (tokens, árbol AST, tabla AST y tabla de símbolos), se corre sin `-q`:
+
+```bash
+./merengue recetas/08_tiempo_total.mrg
+```
+
+### Qué hace cada receta
 
 | Receta | Qué hace | Usa |
 | --- | --- | --- |
