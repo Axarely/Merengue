@@ -1,6 +1,7 @@
 # Makefile del compilador Merengue
 #   make          compila
 #   make demo     corre la receta de ejemplo mostrando todas las fases
+#   make recetas  corre las 10 recetas con sus datos de ejemplo
 #   make pruebas  corre todos los ejemplos (validos y con errores)
 #   make clean    borra lo generado
 
@@ -18,7 +19,7 @@ OBJETOS   := $(patsubst src/%.c,$(BUILD)/%.o,$(FUENTES_C)) \
              $(BUILD)/sintactico.tab.o $(BUILD)/lex.yy.o
 CABECERAS := $(wildcard src/*.h)
 
-.PHONY: all demo pruebas clean
+.PHONY: all demo pruebas recetas clean
 
 all: $(OBJETIVO)
 
@@ -47,6 +48,18 @@ $(BUILD):
 
 demo: $(OBJETIVO)
 	./$(OBJETIVO) ejemplos/cupcakes.mrg
+
+recetas: $(OBJETIVO)
+	@for receta in recetas/*.mrg; do \
+	  nombre=$$(basename $$receta .mrg); \
+	  entrada=recetas/entradas/$$nombre.txt; \
+	  [ -f $$entrada ] || entrada=/dev/null; \
+	  echo ""; \
+	  echo "================================================================"; \
+	  echo "  $$receta"; \
+	  echo "================================================================"; \
+	  ./$(OBJETIVO) -q $$receta < $$entrada; \
+	done
 
 pruebas: $(OBJETIVO)
 	sh pruebas/correr_pruebas.sh

@@ -291,6 +291,7 @@ make
 | `./merengue -t receta.mrg` | Tabla AST |
 | `./merengue -s receta.mrg` | Tabla de símbolos |
 | `make demo` | Corre la receta de los cupcakes con todas las fases |
+| `make recetas` | Corre las 10 recetas seguidas con sus datos de ejemplo |
 | `make pruebas` | Corre todos los ejemplos y compara con la salida esperada |
 
 ## Recetas de ejemplo
@@ -299,7 +300,15 @@ La carpeta `recetas/` tiene 10 programas que muestran para qué sirve Merengue e
 
 ### Cómo correr las recetas
 
-Primero se compila una sola vez, desde la carpeta del proyecto:
+**Todas de una vez, con sus datos de ejemplo** (no hay que escribir nada):
+
+```bash
+make recetas
+```
+
+Este comando compila el proyecto si hace falta y corre las 10 recetas una tras otra. Los datos que cada receta lee del archivo aparecen con `>` adelante, por ejemplo `> 12`.
+
+**Una por una:** primero se compila una sola vez, desde la carpeta del proyecto:
 
 ```bash
 make
