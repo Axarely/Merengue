@@ -354,7 +354,7 @@ Para ver todas las fases del compilador de una receta (tokens, árbol AST, tabla
 
 ### Qué hace cada receta
 
-| Receta | Qué hace | Usa |
+| Receta | Qué hace | Partes del lenguaje que usa |
 | --- | --- | --- |
 | `01_escalar_receta.mrg` | Ajusta las cantidades de una receta de 8 porciones a las porciones que se pidan | `pide`, `mientras`, `repite`, bandejas |
 | `02_costo_pastel.mrg` | Calcula el costo de cada ingrediente, el total y el precio de venta con ganancia | preparación, `repite`, bandejas |
